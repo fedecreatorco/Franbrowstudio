@@ -40,7 +40,7 @@ Agrega `?src=nombre-del-evento` a la URL del QR. Queda guardado en la columna `e
 
 ## Antes de publicar (lo debe entregar el estudio)
 - Confirmar el enlace de reservas de `src/config.js` (sale de la bio de Instagram).
-- Confirmar si la consulta VIP es gratuita, su valor y vigencia; después cambiar `OFFER_ENABLED`.
+- Confirmar si la consulta VIP es gratuita, su valor y vigencia (hoy se muestra sin precio; el valor tachado se activa con `OFFER_VALUE`).
 - Aprobar la política de privacidad y agregar el correo o teléfono oficial.
-- Fotos reales cicatrizadas por técnica (hoy el sitio no usa fotos).
+- Fotos reales cicatrizadas por técnica: hoy hay fotos stock de Unsplash en `assets/img/` (ver `CREDITOS.md`); se reemplazan con el mismo nombre de archivo.
 - Revisión de la matriz de recomendación por parte de la especialista.

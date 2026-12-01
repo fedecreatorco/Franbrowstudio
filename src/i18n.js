@@ -3,14 +3,14 @@ export const T = {
   es: {
     issue: "N.º 01 · Edición The Royal Beauty", issueShort: "N.º 01 · The Royal Issue",
     place: "Downtown Norcross, GA",
-    back: "Atrás", next: "Continuar", step: "Página",
+    back: "Atrás", next: "Continuar", step: "Página", qOf: (a, b) => `Pregunta ${a} de ${b}`, almost: "¡Ya casi terminamos!", reveal: "Descubrir mi resultado", matchLabel: "Your Royal Beauty Match", choose: "Elige una opción",
     welcome: {
       kicker: "Permanent Makeup Clinic",
       title1: "The Royal", title2: "Beauty", title3: "Experience",
       deck: "Tu belleza es única, realcemos tu esencia.",
       body: "Descubre qué técnica de micropigmentación se adapta mejor a tus características, preferencias y estilo de vida.",
       lines: ["Nano, Powder & Combo Brows", "La edición de labios", "Tu Beauty Match personalizado"],
-      cta: "Descubre tu look ideal", micro: "Solo 60–90 segundos · Gratis",
+      cta: "Descubre tu look ideal", micro: "Solo 60–90 segundos · Gratis", steps: ["Responde 6 a 9 preguntas", "Recibe tu Beauty Match", "Reserva tu asesoría"],
     },
     register: {
       chapter: "Capítulo I · Tú", title: "Comencemos a conocerte",
@@ -88,14 +88,14 @@ export const T = {
   en: {
     issue: "No. 01 · The Royal Beauty Issue", issueShort: "No. 01 · The Royal Issue",
     place: "Downtown Norcross, GA",
-    back: "Back", next: "Continue", step: "Page",
+    back: "Back", next: "Continue", step: "Page", qOf: (a, b) => `Question ${a} of ${b}`, almost: "Almost there!", reveal: "Reveal my result", matchLabel: "Your Royal Beauty Match", choose: "Choose one option",
     welcome: {
       kicker: "Permanent Makeup Clinic",
       title1: "The Royal", title2: "Beauty", title3: "Experience",
       deck: "Your beauty is unique. Let's enhance what makes you, you.",
       body: "Discover which micropigmentation technique best suits your features, preferences and lifestyle.",
       lines: ["Nano, Powder & Combo Brows", "The Lip Edit", "Your personalized Beauty Match"],
-      cta: "Discover your ideal look", micro: "Just 60–90 seconds · Free",
+      cta: "Discover your ideal look", micro: "Just 60–90 seconds · Free", steps: ["Answer 6 to 9 questions", "Get your Beauty Match", "Book your consultation"],
     },
     register: {
       chapter: "Chapter I · You", title: "Let's get to know you",
