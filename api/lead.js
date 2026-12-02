@@ -17,6 +17,9 @@ export default async function handler(req, res) {
   try {
     const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ secret: process.env.LEADS_WEBHOOK_SECRET || "", lead }), redirect: "follow" });
     if (!r.ok) throw new Error("webhook_" + r.status);
+    // Apps Script responde 200 incluso cuando rechaza (clave incorrecta): hay que leer su respuesta.
+    const out = await r.json().catch(() => ({}));
+    if (out.ok !== true) throw new Error("webhook_rejected_" + (out.error || "unknown"));
     return res.status(200).json({ ok: true, stored: true });
   } catch (e) {
     console.error("LEAD_WEBHOOK_ERROR", e.message, JSON.stringify(lead));
