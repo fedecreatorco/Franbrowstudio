@@ -19,7 +19,10 @@ function doPost(e) {
   const row = COLS.map((c) => {
     const v = lead[c];
     if (v === undefined || v === null) return "";
-    return typeof v === "object" ? JSON.stringify(v) : v;
+    if (typeof v === "object") return JSON.stringify(v);
+    // Texto que empieza con + = - @ (teléfonos, o algo escrito a propósito) se guarda como texto, no como fórmula.
+    if (typeof v === "string" && /^[+=\-@]/.test(v)) return "'" + v;
+    return v;
   });
   sh.appendRow(row);
   return out({ ok: true });
