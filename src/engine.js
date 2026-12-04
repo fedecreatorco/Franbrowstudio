@@ -2,6 +2,7 @@
 // Fuente de las reglas: THE-ROYAL-BEAUTY-EXPERIENCE.md §6 (debe validarlo la especialista).
 
 export const RESULT = {
+  MICROBLADING: "microblading_brows",
   NANO: "nano_brows",
   SOFT_POWDER: "soft_powder_brows",
   NANO_COMBO: "nano_combo_brows",
@@ -23,7 +24,8 @@ export function browMatch(b) {
   const mixed = b.skinType === "combination";
   switch (b.desiredLook) {
     case "ultra_natural":
-      return { result: RESULT.NANO, area: "brows", skinNote: oily || mixed };
+      // Pelo a pelo: microblading en piel normal o seca; nano en piel grasa o mixta (decisión del estudio, dic 2026).
+      return { result: oily || mixed ? RESULT.NANO : RESULT.MICROBLADING, area: "brows" };
     case "soft_elegant":
       return { result: RESULT.SOFT_POWDER, area: "brows" };
     case "naturally_defined":

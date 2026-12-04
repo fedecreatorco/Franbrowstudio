@@ -65,10 +65,16 @@ export const T = {
     result: {
       chapter: "Tu Beauty Match", browLabel: "Eyebrow match", lipLabel: "Lip match",
       disclaimer: "Esta recomendación es orientativa y no sustituye una evaluación presencial.",
+      crown: { label: "Si deseas algo más exclusivo", tag: "Cada reina merece unas cejas diseñadas exclusivamente para ella.",
+        body: ["Crown Brows es nuestra experiencia de cejas más personalizada. En lugar de seguir una sola técnica, evaluamos tu estructura facial, tu tipo de piel, el crecimiento de tus cejas, tu estilo y lo que sueñas lograr.", "Combinamos las técnicas, los colores y los acabados ideales para ti, para lograr armonía, equilibrio y elegancia en tu rostro. Ningún Crown Brows es igual a otro.", "Porque cuando se trata de tu rostro, mereces elegir lo mejor."],
+        cta: "Quiero mi Crown Brows", ctaConsult: "Conócelo en tu consulta gratis" },
+      ctaDirect: "Reserva tu {name}", orConsult: "¿Prefieres conversarlo primero? Tu consulta es gratis.",
       cta: "Reserva tu asesoría personalizada", ctaAssess: "Agenda tu evaluación presencial", continue: "Ver mi invitación", finish: "Finalizar",
+      priceLabel: "Inversión aproximada", priceNote: "El valor final depende de la técnica y se confirma en tu valoración.",
       oilyNote: "Como tu piel tiende a ser grasa o mixta, evaluaremos en persona si esta técnica o un sombreado suave es la mejor alternativa para ti.",
     },
     matches: {
+      microblading_brows: { name: "Microblading", tag: "Hair by hair, naturally you.", body: ["Según tus respuestas, el efecto pelo a pelo con microblading podría ser ideal para ti: tu tipo de piel favorece trazos finos y definidos.", "Esta técnica recrea la apariencia del vello natural para dar forma, definición y armonía a tus cejas."], micro: "La técnica definitiva será determinada después de evaluar tu piel." },
       nano_brows: { name: "Nano Brows", tag: "Natural beauty, timeless elegance.", body: ["Según tus respuestas, el efecto pelo a pelo podría ser ideal para realzar tus cejas de una manera delicada y natural.", "Esta técnica busca recrear la apariencia del vello natural, aportando definición y armonía a tus facciones."], micro: "La técnica definitiva será determinada después de evaluar tu piel." },
       soft_powder_brows: { name: "Soft Powder Brows", tag: "Soft definition. Effortless beauty.", body: ["Según tus preferencias, un sombreado suave podría ser una excelente alternativa para ti.", "Disfruta de unas cejas delicadamente definidas que realzan tu belleza sin perder naturalidad."], micro: "Recomendación sujeta a evaluación profesional." },
       nano_combo_brows: { name: "Nano Combo Brows", tag: "The perfect balance.", body: ["Una combinación de pelitos naturales y sombreado delicado podría brindarte el equilibrio que buscas entre volumen, naturalidad y definición."], micro: "Evaluaremos la condición de tu piel para confirmar si esta técnica es adecuada para ti." },
@@ -150,10 +156,16 @@ export const T = {
     result: {
       chapter: "Your Beauty Match", browLabel: "Eyebrow match", lipLabel: "Lip match",
       disclaimer: "This recommendation is for guidance only and does not replace an in-person assessment.",
+      crown: { label: "If you'd like something more exclusive", tag: "Every queen deserves brows designed exclusively for her.",
+        body: ["Crown Brows is our most personalized brow service. Instead of following a standard technique, we carefully evaluate your facial structure, skin type, brow growth pattern, style preferences and beauty goals.", "We combine the most suitable techniques, colors and finishing touches to bring harmony, balance and elegance to your face. No two Crown Brows treatments are ever the same.", "Because when it comes to your face, you deserve to choose the best."],
+        cta: "I want my Crown Brows", ctaConsult: "Discover it at your free consultation" },
+      ctaDirect: "Book your {name}", orConsult: "Would you rather talk it over first? Your consultation is free.",
       cta: "Book your personalized consultation", ctaAssess: "Book your in-person assessment", continue: "See my invitation", finish: "Finish",
+      priceLabel: "Approximate investment", priceNote: "The final price depends on the technique and is confirmed at your consultation.",
       oilyNote: "Since your skin tends to be oily or combination, we'll assess in person whether this technique or a soft shading is the best option for you.",
     },
     matches: {
+      microblading_brows: { name: "Microblading", tag: "Hair by hair, naturally you.", body: ["Based on your answers, a hair-stroke effect with microblading could be ideal for you: your skin type favors fine, defined strokes.", "This technique recreates the look of natural hair to give your brows shape, definition and harmony."], micro: "The final technique will be confirmed after assessing your skin." },
       nano_brows: { name: "Nano Brows", tag: "Natural beauty, timeless elegance.", body: ["Based on your answers, a hair-stroke effect could be ideal to enhance your brows in a delicate, natural way.", "This technique recreates the look of natural hair, bringing definition and harmony to your features."], micro: "The final technique will be confirmed after assessing your skin." },
       soft_powder_brows: { name: "Soft Powder Brows", tag: "Soft definition. Effortless beauty.", body: ["Based on your preferences, soft shading could be an excellent option for you.", "Enjoy delicately defined brows that enhance your beauty without losing their natural look."], micro: "Final treatment recommendations are subject to a professional assessment." },
       nano_combo_brows: { name: "Nano Combo Brows", tag: "The perfect balance.", body: ["A blend of natural hair strokes and delicate shading could give you the balance you're looking for between volume, naturalness and definition."], micro: "We'll assess your skin to confirm this technique is right for you." },

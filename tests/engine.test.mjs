@@ -10,8 +10,10 @@ test("cualquier trabajo previo en cejas obliga a evaluación presencial", () => 
     assert.equal(browMatch(brow({ previousWork: p, desiredLook: "makeup_effect" })).result, RESULT.ASSESS);
 });
 test("matriz de cejas", () => {
-  assert.equal(browMatch(brow({ skinType: "dry" })).result, RESULT.NANO);
-  assert.equal(browMatch(brow({ skinType: "oily" })).skinNote, true);
+  assert.equal(browMatch(brow({ skinType: "dry" })).result, RESULT.MICROBLADING);
+  assert.equal(browMatch(brow({ skinType: "normal" })).result, RESULT.MICROBLADING);
+  assert.equal(browMatch(brow({ skinType: "oily" })).result, RESULT.NANO);
+  assert.equal(browMatch(brow({ skinType: "combination" })).result, RESULT.NANO);
   assert.equal(browMatch(brow({ desiredLook: "soft_elegant", skinType: "oily" })).result, RESULT.SOFT_POWDER);
   assert.equal(browMatch(brow({ desiredLook: "naturally_defined" })).result, RESULT.NANO_COMBO);
   assert.equal(browMatch(brow({ desiredLook: "makeup_effect", skinType: "combination" })).result, RESULT.POWDER);

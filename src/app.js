@@ -123,11 +123,11 @@ const SCREENS = {
   },
   treatment: () => question("treatment", S.treatmentInterest, { layout: "grid", imgs: { brows: "t-brows", lips: "t-lips", both: "t-both", consultation: "t-consult" } }),
   browPrev: () => question("browPrev", S.brow.previousWork, { lead: counter("browPrev") }),
-  browHair: () => question("browHair", S.brow.naturalHair, { layout: "grid", lead: counter("browHair"), imgs: { full: "h-full", gaps: "h-gaps", thin: "h-thin", almost_none: "h-none" } }),
+  browHair: () => question("browHair", S.brow.naturalHair, { lead: counter("browHair") }),
   browSkin: () => question("browSkin", S.brow.skinType, { lead: counter("browSkin") }),
   browLook: () => question("browLook", S.brow.desiredLook, { layout: "rows", lead: counter("browLook"), imgs: { ultra_natural: "l-ultra", soft_elegant: "l-soft", naturally_defined: "l-defined", makeup_effect: "l-makeup" } }),
   lipPrev: () => question("lipPrev", S.lips.previousWork, { lead: counter("lipPrev") }),
-  lipColor: () => question("lipColor", S.lips.naturalColor, { layout: "grid", lead: counter("lipColor"), imgs: { pale: "c-pale", rosy: "c-rosy", dark_or_purple: "c-dark", uneven: "c-uneven" } }),
+  lipColor: () => question("lipColor", S.lips.naturalColor, { lead: counter("lipColor") }),
   lipLook: () => question("lipLook", S.lips.desiredLook, { layout: "rows", lead: counter("lipLook"), imgs: { natural_glow: "lp-natural", even_tone: "lp-even", velvet_lip_glow: "lp-velvet", revitalized_lips: "lp-revital" } }),
   intent: () => question("intent", S.purchaseIntent, { lead: t().almost, btn: t().reveal }),
   computing() {
@@ -137,12 +137,12 @@ const SCREENS = {
   },
   result() {
     const r = t().result; const M = beautyMatch(S);
-    const IM = { nano_brows: "r-nano", soft_powder_brows: "r-soft", nano_combo_brows: "r-combo", powder_brows: "r-powder", natural_lip_blush: "r-blush", velvet_lip_glow: "r-velvet", luminous_lips: "r-luminous", lip_revitalization: "r-revital", in_person_assessment: "r-assess", personalized_consultation: "r-consult" };
+    const IM = { microblading_brows: "r-microblading", nano_brows: "r-nano", soft_powder_brows: "r-soft", nano_combo_brows: "r-combo", powder_brows: "r-powder", natural_lip_blush: "r-blush", velvet_lip_glow: "r-velvet", luminous_lips: "r-luminous", lip_revitalization: "r-revital", in_person_assessment: "r-assess", personalized_consultation: "r-consult" };
     const cards = M.matches.map((m) => {
       const c = t().matches[m.result];
       const area = m.area === "lips" ? r.lipLabel : m.area === "brows" ? r.browLabel : "";
       return `<article class="match">
-        <div class="match-ph"><img src="${IMG(IM[m.result])}" alt="" loading="lazy">${area ? `<span class="area">${esc(area)}</span>` : ""}</div>
+        <div class="match-ph"><img src="${IMG(CONFIG.MATCH_PHOTO || (m.area === "lips" && !["in_person_assessment", "personalized_consultation"].includes(m.result) ? "r-lips" : IM[m.result]))}" alt="" loading="lazy">${area ? `<span class="area">${esc(area)}</span>` : ""}</div>
         <div class="match-body">
           <p class="eyebrow"><img src="assets/crown.png" alt="" width="18" height="12"> ${esc(t().matchLabel)}</p>
           <h2 class="display">${esc(c.name)}</h2>
@@ -150,13 +150,30 @@ const SCREENS = {
           ${c.body.map((p) => `<p>${esc(p)}</p>`).join("")}
           ${c.list ? `<p class="list-title">${esc(c.listTitle)}</p><ul class="ticks">${c.list.map((x) => `<li>${check}<span>${esc(x)}</span></li>`).join("")}</ul>` : ""}
           ${m.skinNote ? `<p class="note">${esc(r.oilyNote)}</p>` : ""}
+          ${CONFIG.PRICES[m.area] ? `<div class="price"><span>${esc(r.priceLabel)}</span><strong>${esc(CONFIG.PRICES[m.area])}</strong><small>${esc(r.priceNote)}</small></div>` : ""}
           <p class="fine">${esc(c.micro)}</p>
+          ${directBookingUrl(m.result) ? `<a class="cta inline" href="${esc(directBookingUrl(m.result))}" target="_blank" rel="noopener" data-act="book_direct" data-result="${esc(m.result)}">${esc(r.ctaDirect.replace("{name}", c.name))}</a>` : ""}
         </div>
       </article>`;
     }).join("");
-    return `${topbar()}<main class="step results">${cards}
+    const direct = M.matches.some((m) => directBookingUrl(m.result));
+    // Crown Brows: solo si el match de cejas es una técnica (no valoración ni asesoría).
+    const browTech = M.matches.find((m) => m.area === "brows" && CONFIG.SERVICE_BOOKING[m.result] !== undefined);
+    const crownDirect = browTech && directBookingUrl(browTech.result);
+    const cr = r.crown;
+    const crown = browTech ? `<section class="crown-card">
+        <img class="crown" src="assets/crown.png" alt="" width="40" height="27">
+        <p class="eyebrow">${esc(cr.label)}</p>
+        <h2 class="display">Crown Brows</h2>
+        <p class="tag">${esc(cr.tag)}</p>
+        ${cr.body.map((p) => `<p>${esc(p)}</p>`).join("")}
+        <p class="crown-price"><span>${esc(r.priceLabel)}</span> ${esc(CONFIG.CROWN_BROWS.price)}</p>
+        <a class="cta light" href="${esc(crownDirect ? CONFIG.BOOKING_URL.replace(/\/services\/[^/]+$/, "/services/" + CONFIG.CROWN_BROWS.id) : CONFIG.BOOKING_URL)}" target="_blank" rel="noopener" data-act="book_crown">${esc(crownDirect ? cr.cta : cr.ctaConsult)}</a>
+      </section>` : "";
+    return `${topbar()}<main class="step results">${cards}${crown}
       <p class="fine center">${esc(r.disclaimer)}</p>
-      <a class="cta" href="${esc(CONFIG.BOOKING_URL)}" target="_blank" rel="noopener" data-act="book">${esc(M.inPersonAssessmentRequired ? r.ctaAssess : r.cta)}</a>
+      ${direct ? `<p class="fine center">${esc(r.orConsult)}</p>` : ""}
+      <a class="cta${direct ? " ghost" : ""}" href="${esc(CONFIG.BOOKING_URL)}" target="_blank" rel="noopener" data-act="book">${esc(M.inPersonAssessmentRequired ? r.ctaAssess : r.cta)}</a>
       <button type="button" class="link" data-act="after">${esc(CONFIG.OFFER_ENABLED ? r.continue : r.finish)} →</button>
     </main>`;
   },
@@ -176,7 +193,7 @@ const SCREENS = {
   },
   thanks() {
     const k = t().thanks;
-    return `${topbar()}<main class="step"><section class="invite">
+    return `${topbar()}<main class="step"><div class="final-ph"><img src="${IMG("studio")}" alt="Fran Brows Studio" loading="lazy"></div><section class="invite">
       <svg class="done" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M15 24.5l6 6L33.5 18"/></svg>
       <h1 class="display">${esc(k.title)}</h1>
       <p>${esc(k.body)}</p><p>${esc(k.desc)}</p>
@@ -212,6 +229,12 @@ function validReg() {
 }
 
 // ---- Guardado del lead
+// Enlace directo al servicio del match: solo sin trabajo previo (los resultados de valoración/consulta no tienen servicio) e intención inmediata.
+function directBookingUrl(result) {
+  const id = CONFIG.SERVICE_BOOKING[result];
+  if (!id || !CONFIG.DIRECT_BOOKING_INTENTS.includes(S.purchaseIntent)) return null;
+  return CONFIG.BOOKING_URL.replace(/\/services\/[^/]+$/, "/services/" + id);
+}
 function leadPayload(extra = {}) {
   const M = beautyMatch(S);
   return { id: S.id, createdAt: new Date().toISOString(), language: S.lang, fullName: S.fullName, phone: S.phone, email: S.email || undefined,
@@ -273,6 +296,8 @@ document.addEventListener("click", (e) => {
   else if (act === "back") back();
   else if (act === "retry") computeAndSave();
   else if (act === "book") track("booking_clicked");
+  else if (act === "book_crown") track("crown_brows_clicked");
+  else if (act === "book_direct") track("direct_booking_clicked", { result: a.dataset.result });
   else if (act === "vip") { track("vip_offer_clicked"); postLead({ vipOfferClaimed: true }).catch(() => {}); setTimeout(() => go("thanks"), 300); }
   else if (act === "after") go(CONFIG.OFFER_ENABLED ? "vip" : "thanks");
   else if (act === "thanks") go("thanks");
