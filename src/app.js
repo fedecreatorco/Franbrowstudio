@@ -7,7 +7,8 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 const params = new URLSearchParams(location.search);
-const IMG = (n) => `assets/img/${n}.jpg`;
+const IMG_V = "20261205"; // Cambiar al reemplazar fotos: el navegador las guarda 7 días.
+const IMG = (n) => `assets/img/${n}.jpg?v=${IMG_V}`;
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let S = load() || fresh();
